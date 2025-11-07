@@ -1,0 +1,21 @@
+# 1. Imagen base de Node.js
+FROM node:20-alpine
+
+# 2. Directorio de trabajo dentro del contenedor
+WORKDIR /usr/src/frontend/app
+
+# 3. Copiar archivos de dependencias primero para aprovechar cache
+COPY package*.json ./
+
+# 4. Instalar las dependencias
+RUN npm install
+
+# 5. Copiar el resto del código fuente
+COPY . .
+
+# 6. Exponer el puerto de desarrollo de React
+EXPOSE 3000
+
+# 7. Comando para ejecutar la app en modo desarrollo
+# Usando react-scripts (para un proyecto React + TypeScript)
+CMD ["npm", "start"]
